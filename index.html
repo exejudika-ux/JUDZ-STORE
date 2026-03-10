@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUDZ STORE • MASCULINE EDITION</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #1a1e2b;
+            background-image: radial-gradient(circle at 30% 10%, #2f3a5c 0%, #0b0d14 90%);
+            font-family: 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #e9e9e9;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            border: 3px solid #d4af37;
+            border-radius: 30px 30px 20px 20px;
+            padding: 30px 25px;
+            background: #0f121cee;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.8), 0 0 0 2px #2a2e3c inset, 0 0 30px #d4af3740;
+            position: relative;
+        }
+        /* Header garang */
+        .quantum-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #d4af37;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .quantum-header h1 {
+            color: #d4af37;
+            text-shadow: 0 0 20px #ffb347, 0 0 40px #aa7c2f;
+            font-size: 4rem;
+            letter-spacing: 8px;
+            font-weight: 900;
+            line-height: 1;
+            -webkit-text-stroke: 2px #00000050;
+        }
+        .stats-badge {
+            background: #232838;
+            border: 2px solid #d4af37;
+            border-radius: 30px;
+            padding: 10px 20px;
+            display: flex;
+            gap: 25px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 20px #d4af3740;
+        }
+        .stats-badge div {
+            text-align: center;
+        }
+        .stats-badge span {
+            color: #d4af37;
+            font-size: 1.5rem;
+            display: block;
+        }
+        /* Store title */
+        .store-name {
+            text-align: center;
+            margin: 10px 0 30px;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            background: #1f2537;
+            padding: 15px 0;
+            border-radius: 60px;
+            border: 3px solid #d4af37;
+            text-transform: uppercase;
+            box-shadow: 0 10px 0 #0b0e14, inset 0 2px 10px gold;
+            letter-spacing: 5px;
+        }
+        .store-name span {
+            color: #d4af37;
+            font-size: 4rem;
+            text-shadow: 0 0 15px gold;
+        }
+        /* Grid list */
+        .list-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .list-item {
+            background: #1e2436;
+            border: 2px solid #d4af37;
+            border-radius: 100px 20px 20px 100px;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            box-shadow: 0 8px 0 #0a0c12, 0 10px 20px black;
+            position: relative;
+            overflow: hidden;
+        }
+        .list-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, gold, #d4af37, #a67c00);
+            box-shadow: 0 0 15px gold;
+        }
+        .list-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 0 #0a0c12, 0 20px 30px black, 0 0 30px #d4af37;
+            border-color: #ffd966;
+        }
+        .number {
+            background: #d4af37;
+            color: #0b0e14;
+            font-weight: 900;
+            font-size: 2.8rem;
+            min-width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 100px 0 0 100px;
+            box-shadow: inset -5px 0 15px rgba(0,0,0,0.6);
+            text-shadow: 2px 2px 0 #ffffff60;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+        }
+        .content {
+            flex: 1;
+            padding: 15px 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .title-section {
+            flex: 2;
+            min-width: 200px;
+        }
+        .content .title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #d4af37;
+        }
+        .content .title small {
+            font-size: 1rem;
+            color: #b9b9b9;
+            display: block;
+            text-transform: none;
+            font-weight: 400;
+            text-shadow: none;
+        }
+        .price-tag {
+            background: #2d3447;
+            border: 2px solid #d4af37;
+            border-radius: 40px;
+            padding: 5px 20px;
+            font-weight: bold;
+            color: #d4af37;
+            font-size: 1.5rem;
+            display: inline-block;
+            box-shadow: inset 0 0 10px #00000070;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .wa-button {
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #fff;
+            box-shadow: 0 5px 0 #128C7E, 0 8px 15px rgba(0,0,0,0.5);
+            transition: 0.2s;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        .wa-button:hover {
+            background: #20b859;
+            transform: scale(1.05);
+            box-shadow: 0 7px 0 #128C7E, 0 12px 20px black;
+        }
+        .detail-button {
+            background: #3a4055;
+            color: #d4af37;
+            padding: 12px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 4px 0 #1e212b;
+            transition: 0.2s;
+        }
+        .detail-button:hover {
+            background: #4e5670;
+            color: white;
+        }
+        /* Info bar tambahan biar rame */
+        .info-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            background: #232838;
+            border: 2px solid #d4af37;
+            border-radius: 60px;
+            padding: 20px 10px;
+            margin: 40px 0 20px;
+            gap: 15px;
+        }
+        .info-item {
+            text-align: center;
+            min-width: 100px;
+        }
+        .info-item i {
+            font-size: 2.5rem;
+            color: #d4af37;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .info-item span {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: white;
+        }
+        .info-item p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        /* Testimonial mini */
+        .testi {
+            background: #1a1f2d;
+            border-left: 5px solid #d4af37;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #ccc;
+        }
+        .testi strong {
+            color: #d4af37;
+            font-style: normal;
+        }
+        /* Footer */
+        .footer-quantum {
+            margin-top: 50px;
+            text-align: center;
+            border-top: 3px solid #d4af37;
+            padding-top: 20px;
+            color: #888;
+            font-size: 1rem;
+        }
+        .footer-quantum .cop {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px gold;
+        }
+        .footer-quantum .cpr {
+            color: #d4af37;
+            background: #232838;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 30px;
+            border: 2px solid gold;
+            font-weight: bold;
+        }
+        /* watermark */
+        .watermark {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            color: #d4af371a;
+            font-size: 4rem;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 0;
+            transform: rotate(-5deg);
+            user-select: none;
+        }
+        @media (max-width: 700px) {
+            .list-item {
+                border-radius: 30px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .number {
+                border-radius: 30px 30px 0 0;
+                width: 100%;
+            }
+            .content {
+                flex-direction: column;
+                width: 100%;
+            }
+            .quantum-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header garang + statistik -->
+        <div class="quantum-header">
+            <h1>QUANTUM</h1>
+            <div class="stats-badge">
+                <div><span>1.2K+</span> Order</div>
+                <div><span>99%</span> Rate</div>
+                <div><span>24/7</span> Online</div>
+            </div>
+        </div>
+
+        <!-- Store Title dengan icon gender -->
+        <div class="store-name">
+            <span>J</span>UDZ <span>S</span>TORE <i class="fas fa-skull" style="color: #d4af37; margin-left: 10px;"></i>
+        </div>
+
+        <!-- Baris info maskulin -->
+        <div class="info-bar">
+            <div class="info-item">
+                <i class="fas fa-bolt"></i>
+                <span>PRO</span>
+                <p>Hacker Team</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-shield-halved"></i>
+                <span>100%</span>
+                <p>Anti Lacak</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>CEPAT</span>
+                <p>30 Menit</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-crown"></i>
+                <span>#1</span>
+                <p>di Indo</p>
+            </div>
+        </div>
+
+        <!-- LIST PRODUK (5 item) -->
+        <div class="list-grid">
+            <!-- LIST 1 JASTEB -->
+            <div class="list-item">
+                <div class="number">1</div>
+                <div class="content">
+                    <div class="title-section">
+                        <div class="title">
+                            JASTEB <small>Jasa Tebas Akun (Facebook/IG/Tiktok)</small>
+                        </div>
+                        <div class="price-tag">Mulai 5K</div>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="https://wa.me/628138886127?text=bang%20mau%20buy%20jasteb" target="_blank" class="wa-button">
+                            <i class="fab fa-whatsapp"></i> BELI
+                        </a>
+                        <a href="#" class="detail-button" onclick="alert('Jasa tebas akun medsos. Proses cepat, aman, garansi.'); return false;">
+                            <i class="fas fa-info-circle"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIST 2 PT JASTEB -->
+            <div class="list-item">
+                <div class="number">2</div>
+                <div class="content">
+                    <div class="title-section">
+                        <div class="title">
+                            PT JASTEB <small>Partner / Reseller Jasteb</small>
+                        </div>
+                        <div class="price-tag">25K</div>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="https://wa.me/628138886127?text=bang%20mau%20join%20pt%20jasteb" target="_blank" class="wa-button">
+                            <i class="fab fa-whatsapp"></i> JOIN
+                        </a>
+                        <a href="#" class="detail-button" onclick="alert('Gabung jadi partner, dapet harga spesial dan pelatihan.'); return false;">
+                            <i class="fas fa-info-circle"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIST 3 SUNTIK ALL SOSMED -->
+            <div class="list-item">
+                <div class="number">3</div>
+                <div class="content">
+                    <div class="title-section">
+                        <div class="title">
+                            SUNTIK ALL SOSMED <small>Inject followers/like/view</small>
+                        </div>
+                        <div class="price-tag">5K-seterusnya</div>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="https://wa.me/628138886127?text=bang%20mau%20buy%20SUNTIK" target="_blank" class="wa-button">
+                            <i class="fab fa-whatsapp"></i> ORDER
+                        </a>
+                        <a href="#" class="detail-button" onclick="alert('Layanan suntik followers IG, FB, TikTok, YouTube, dll.'); return false;">
+                            <i class="fas fa-info-circle"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIST 4 TEAM JASTEB -->
+            <div class="list-item">
+                <div class="number">4</div>
+                <div class="content">
+                    <div class="title-section">
+                        <div class="title">
+                            TEAM JASTEB <small>Gabung Tim Khusus (member)</small>
+                        </div>
+                        <div class="price-tag">35K</div>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="https://wa.me/628138886127?text=bang%20mau%20join%20team%20jasteb" target="_blank" class="wa-button">
+                            <i class="fab fa-whatsapp"></i> JOIN TEAM
+                        </a>
+                        <a href="#" class="detail-button" onclick="alert('Dapat akses grup private, tools, dan update metode terbaru.'); return false;">
+                            <i class="fas fa-info-circle"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIST 5 JEBOL VDA -->
+            <div class="list-item">
+                <div class="number">5</div>
+                <div class="content">
+                    <div class="title-section">
+                        <div class="title">
+                            JEBOL VDA <small>Jasa Jebol VDA / Akun Game</small>
+                        </div>
+                        <div class="price-tag">Nego</div>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="https://wa.me/628138886127?text=bang%20mau%20sewa%20jasa%20jebol%20vda" target="_blank" class="wa-button">
+                            <i class="fab fa-whatsapp"></i> SEWA
+                        </a>
+                        <a href="#" class="detail-button" onclick="alert('Jasa jebol VDA, akun game, dan berbagai platform.'); return false;">
+                            <i class="fas fa-info-circle"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonial biar rame -->
+        <div class="testi">
+            <i class="fas fa-quote-left" style="color: #d4af37;"></i> 
+            <strong>JUDZ STORE</strong> emang paling oke! Udah 3x pake jasa jasteb, aman terus. Recomended buat yang butuh jasa tebas. 
+            <i class="fas fa-quote-right" style="color: #d4af37;"></i> <br/>
+            <span style="display: block; margin-top: 10px;">— <i class="fas fa-user-secret"></i> Customer X, Jakarta</span>
+        </div>
+
+        <!-- Baris logo partner / metode pembayaran -->
+        <div style="display: flex; justify-content: center; gap: 20px; margin: 25px 0; flex-wrap: wrap;">
+            <span style="background: #2d3447; padding: 8px 20px; border-radius: 40px; border: 1px solid #d4af37;"><i class="fas fa-shield-alt"></i> Dana</span>
+            <span style="background: #2d3447; padding: 8px 20px; border-radius: 40px; border: 1px solid #d4af37;"><i class="fas fa-shield-alt"></i> OVO</span>
+            <span style="background: #2d3447; padding: 8px 20px; border-radius: 40px; border: 1px solid #d4af37;"><i class="fas fa-shield-alt"></i> Gopay</span>
+            <span style="background: #2d3447; padding: 8px 20px; border-radius: 40px; border: 1px solid #d4af37;"><i class="fas fa-shield-alt"></i> Transfer Bank</span>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-quantum">
+            <div class="cop">© IR MODS ⌞R⌟</div>
+            <div class="cpr">QUANTUM V13.0 — JUDZ STORE (MASCULINE)</div>
+            <div style="margin-top: 15px; display: flex; justify-content: center; gap: 20px;">
+                <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.5rem;"></i>
+                <i class="fab fa-telegram" style="color: #26A5E4; font-size: 1.5rem;"></i>
+                <i class="fab fa-discord" style="color: #5865F2; font-size: 1.5rem;"></i>
+                <i class="fas fa-skull" style="color: #d4af37; font-size: 1.5rem;"></i>
+            </div>
+        </div>
+
+        <!-- watermark -->
+        <div class="watermark">JUDZ</div>
+    </div>
+</body>
+</html>
